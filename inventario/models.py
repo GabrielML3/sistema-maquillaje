@@ -18,6 +18,17 @@ class Producto(models.Model):
     stock_minimo = models.IntegerField(default=3)
     creado_en = models.DateTimeField(auto_now_add=True)
 
+    def save(self, *args, **kwargs):
+        if self.codigo_barras is not None:
+            self.codigo_barras = self.codigo_barras.strip() or None
+        if self.nombre is not None:
+            self.nombre = self.nombre.strip()
+        if self.marca is not None:
+            self.marca = self.marca.strip() or None
+        if self.tono_color is not None:
+            self.tono_color = self.tono_color.strip() or None
+        super().save(*args, **kwargs)
+
     def __str__(self):
         tono = f" ({self.tono_color})" if self.tono_color else ""
         return f"{self.nombre}{tono} - {self.marca or ''}"
