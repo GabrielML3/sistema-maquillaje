@@ -35,21 +35,26 @@ export default function Sidebar({
   return (
     <aside className="w-68 bg-gradient-to-b from-[#FAF5EF] via-[#F7EFE7] to-[#F3E9DF] border-r border-[#E8DCD1] flex flex-col justify-between h-screen sticky top-0 shadow-[2px_0_18px_rgba(58,43,36,0.04)]">
       <div>
-        {/* Logo / Identidad de Marca */}
-        <div className="p-6 border-b border-[#E8DCD1]/80">
-          <div className="flex items-center gap-3.5">
-            <div className="p-2.5 bg-gradient-to-br from-[#A17E66] to-[#745643] text-white rounded-2xl shadow-md shadow-[#8C6D58]/25">
+        {/* Logo / Identidad de Marca (alineado con el header) */}
+        <div className="h-20 px-6 border-b border-[#EAE0D7] flex items-center">
+          <button
+            type="button"
+            onClick={() => setVistaActual('ventas')}
+            className="w-full flex items-center gap-3.5 text-left rounded-2xl py-1.5 -mx-1.5 px-1.5 hover:bg-white/60 transition-colors group"
+            title="Ir al Punto de Venta"
+          >
+            <div className="p-2.5 bg-gradient-to-br from-[#A17E66] to-[#745643] text-white rounded-2xl shadow-md shadow-[#8C6D58]/25 group-hover:scale-105 transition-transform">
               <Sparkles className="w-5 h-5" />
             </div>
-            <div>
-              <h1 className="font-serif text-xl font-bold text-[#3A2B24] leading-tight tracking-tight">
-                Glow &amp; Beauty
+            <div className="min-w-0">
+              <h1 className="font-serif text-xl font-bold text-[#3A2B24] leading-tight tracking-tight truncate">
+                Punto Chic
               </h1>
               <p className="text-[11px] uppercase tracking-[0.16em] text-[#9A7A65] font-semibold mt-0.5">
                 Atelier · POS
               </p>
             </div>
-          </div>
+          </button>
         </div>
 
         {/* Navegación */}
@@ -131,7 +136,7 @@ export default function Sidebar({
         </div>
 
         <div className="pt-2 border-t border-[#E8DCD1]/70 text-center text-[11px] text-[#A69284]">
-          Glow &amp; Beauty · Sistema v1.1
+          Punto Chic · Sistema v1.1
         </div>
       </div>
     </aside>

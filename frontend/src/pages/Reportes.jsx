@@ -477,7 +477,7 @@ export default function Reportes() {
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#9A7A65]">
-                    Glow &amp; Beauty
+                    Punto Chic
                   </p>
                   <h3 className="font-serif font-bold text-lg text-[#3A2B24]">
                     Comprobante #{ventaSeleccionada.id}

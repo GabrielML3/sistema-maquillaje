@@ -101,8 +101,8 @@ export default function Layout({ vistaActual, setVistaActual, children }) {
 
       {/* Área Principal de Contenido */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Header superior glassmorphic */}
-        <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-[#EAE0D7] px-5 lg:px-8 py-4 flex justify-between items-center gap-4 shadow-[0_1px_8px_rgba(58,43,36,0.03)]">
+        {/* Header superior glassmorphic (alineado con la línea del logo del sidebar) */}
+        <header className="sticky top-0 z-30 h-20 bg-white/85 backdrop-blur-md border-b border-[#EAE0D7] px-5 lg:px-8 flex justify-between items-center gap-4 shadow-[0_1px_8px_rgba(58,43,36,0.03)]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
