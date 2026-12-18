@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api, { extraerMensajeError } from '../api/axios';
 import { obtenerColorTono } from '../utils/colorTono';
+import ModalPortal from '../components/ModalPortal';
 import Swal from 'sweetalert2';
 import {
   Plus,
@@ -333,130 +334,137 @@ export default function Inventario() {
       : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* KPIs de Inventario */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
               Referencias
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-xl sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1">
               {productos.length}
             </h3>
-            <p className="text-xs text-[#9C887B] mt-0.5">{categorias.length} categorías activas</p>
+            <p className="text-[11px] sm:text-xs text-[#9C887B] mt-0.5 truncate">
+              {categorias.length} categorías
+            </p>
           </div>
-          <div className="p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-2xl border border-[#EAE0D7]">
-            <Package className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-xl sm:rounded-2xl border border-[#EAE0D7] shrink-0">
+            <Package className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
-              Existencias Totales
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
+              Existencias
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-xl sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1">
               {totalUnidadesStock}
             </h3>
-            <p className="text-xs text-[#9C887B] mt-0.5">Unidades disponibles</p>
+            <p className="text-[11px] sm:text-xs text-[#9C887B] mt-0.5 truncate">
+              Unidades disp.
+            </p>
           </div>
-          <div className="p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-2xl border border-[#EAE0D7]">
-            <Boxes className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-xl sm:rounded-2xl border border-[#EAE0D7] shrink-0">
+            <Boxes className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
-              Valor en Costo
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
+              Valor Costo
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-base sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1 truncate">
               ${valorCostoInventario.toLocaleString('es-CO')}
             </h3>
-            <p className="text-xs text-emerald-700 font-medium mt-0.5">
-              Venta pot.: ${valorVentaInventario.toLocaleString('es-CO')}
+            <p className="text-[11px] sm:text-xs text-emerald-700 font-medium mt-0.5 truncate">
+              Venta: ${valorVentaInventario.toLocaleString('es-CO')}
             </p>
           </div>
-          <div className="p-3 bg-emerald-50 text-emerald-700 rounded-2xl border border-emerald-200/70">
-            <Wallet className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-emerald-50 text-emerald-700 rounded-xl sm:rounded-2xl border border-emerald-200/70 shrink-0">
+            <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => setSoloBajoStock((prev) => !prev)}
-          className={`text-left p-5 rounded-3xl border transition-all flex items-center justify-between ${
+          className={`text-left p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border transition-all flex items-start sm:items-center justify-between gap-2 ${
             soloBajoStock
               ? 'bg-amber-50 border-amber-300 ring-2 ring-amber-200/70 shadow-sm'
               : 'bg-white border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] hover:border-amber-300'
           }`}
         >
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-800">
-              Alertas de Stock
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800 truncate">
+              Alertas Stock
             </p>
-            <h3 className="font-mono text-2xl font-bold text-amber-900 mt-1">
+            <h3 className="font-mono text-xl sm:text-2xl font-bold text-amber-900 mt-0.5 sm:mt-1">
               {totalAlertasStock}
             </h3>
-            <p className="text-xs text-amber-700/80 mt-0.5">
-              {soloBajoStock ? 'Mostrando solo alertas' : 'Clic para filtrar'}
+            <p className="text-[11px] sm:text-xs text-amber-700/80 mt-0.5 truncate">
+              {soloBajoStock ? 'Solo alertas' : 'Toca p/ filtrar'}
             </p>
           </div>
-          <div className="p-3 bg-amber-100/80 text-amber-800 rounded-2xl border border-amber-200">
-            <AlertCircle className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-amber-100/80 text-amber-800 rounded-xl sm:rounded-2xl border border-amber-200 shrink-0">
+            <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </button>
       </div>
 
       {/* Barra Superior de Acciones y Filtros */}
-      <div className="bg-white/95 p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] flex flex-col xl:flex-row gap-3.5 justify-between items-stretch xl:items-center">
-        <div className="flex flex-1 flex-wrap gap-3 w-full">
-          <div className="relative flex-1 min-w-[230px]">
+      <div className="bg-white/95 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] flex flex-col xl:flex-row gap-3 justify-between items-stretch xl:items-center">
+        <div className="flex flex-1 flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 w-full">
+          <div className="relative flex-1 min-w-0 sm:min-w-[230px]">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A38F82]" />
             <input
               type="text"
-              placeholder="Buscar por nombre, marca, tono o código..."
+              placeholder="Buscar producto, marca, tono o código..."
               className="w-full pl-10 pr-4 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl text-sm text-[#3A2B24] placeholder:text-[#A89689] focus:outline-none focus:bg-white focus:border-[#8C6D58] focus:ring-2 focus:ring-[#8C6D58]/15 transition"
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
             />
           </div>
 
-          <select
-            className="px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl text-sm text-[#3A2B24] focus:outline-none focus:bg-white focus:border-[#8C6D58]"
-            value={categoriaFiltro}
-            onChange={(e) => setCategoriaFiltro(e.target.value)}
-          >
-            <option value="">Todas las categorías</option>
-            {categorias.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.nombre}
-              </option>
-            ))}
-          </select>
+          <div className="grid grid-cols-2 sm:flex gap-2.5">
+            <select
+              className="w-full sm:w-auto px-3 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl text-sm text-[#3A2B24] focus:outline-none focus:bg-white focus:border-[#8C6D58]"
+              value={categoriaFiltro}
+              onChange={(e) => setCategoriaFiltro(e.target.value)}
+            >
+              <option value="">Todas las cat.</option>
+              {categorias.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nombre}
+                </option>
+              ))}
+            </select>
 
-          <button
-            type="button"
-            onClick={() => setSoloBajoStock((prev) => !prev)}
-            className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold border flex items-center justify-center gap-1.5 transition whitespace-nowrap ${
-              soloBajoStock
-                ? 'bg-amber-100 border-amber-300 text-amber-900'
-                : 'bg-[#FAF6F1] border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF]'
-            }`}
-          >
-            <AlertCircle className="w-4 h-4" />
-            Stock bajo ({totalAlertasStock})
-          </button>
+            <button
+              type="button"
+              onClick={() => setSoloBajoStock((prev) => !prev)}
+              className={`px-3 py-2.5 rounded-2xl text-xs font-semibold border flex items-center justify-center gap-1.5 transition whitespace-nowrap ${
+                soloBajoStock
+                  ? 'bg-amber-100 border-amber-300 text-amber-900'
+                  : 'bg-[#FAF6F1] border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF]'
+              }`}
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>Bajo ({totalAlertasStock})</span>
+            </button>
+          </div>
         </div>
 
         {/* Botones de acción */}
-        <div className="flex gap-2.5 w-full xl:w-auto shrink-0">
+        <div className="flex gap-2 sm:gap-2.5 w-full xl:w-auto shrink-0">
           <button
             type="button"
             onClick={cargarDatos}
-            className="p-2.5 bg-[#FAF6F1] border border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF] rounded-2xl transition"
+            className="p-2.5 bg-[#FAF6F1] border border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF] rounded-2xl transition shrink-0"
             title="Recargar inventario"
+            aria-label="Recargar inventario"
           >
             <RefreshCw className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
           </button>
@@ -464,25 +472,143 @@ export default function Inventario() {
           <button
             type="button"
             onClick={() => setModalCategorias(true)}
-            className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F2E9E0] hover:bg-[#E7DACE] text-[#3A2B24] font-semibold text-sm rounded-2xl transition"
+            className="flex-1 lg:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 bg-[#F2E9E0] hover:bg-[#E7DACE] text-[#3A2B24] font-semibold text-xs sm:text-sm rounded-2xl transition whitespace-nowrap"
           >
-            <Layers className="w-4 h-4 text-[#8C6D58]" />
+            <Layers className="w-4 h-4 text-[#8C6D58] shrink-0" />
             Categorías
           </button>
 
           <button
             type="button"
             onClick={() => abrirModal()}
-            className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#8C6D58] to-[#725542] hover:from-[#7B5E4B] hover:to-[#604635] text-white font-semibold text-sm rounded-2xl shadow-md shadow-[#8C6D58]/20 transition-all"
+            className="flex-1 lg:flex-none flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 bg-gradient-to-r from-[#8C6D58] to-[#725542] hover:from-[#7B5E4B] hover:to-[#604635] text-white font-semibold text-xs sm:text-sm rounded-2xl shadow-md shadow-[#8C6D58]/20 transition-all whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             Nuevo Producto
           </button>
         </div>
       </div>
 
-      {/* Tabla de Productos */}
-      <div className="bg-white rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] overflow-hidden">
+      {/* Vista Tarjetas para Móvil / iPhone 16 */}
+      <div className="md:hidden space-y-3">
+        {productosFiltrados.length === 0 ? (
+          <div className="bg-white p-10 rounded-3xl border border-[#EAE0D7] text-center text-sm text-[#A38F82]">
+            No se encontraron productos registrados con los filtros actuales.
+          </div>
+        ) : (
+          productosFiltrados.map((p) => {
+            const agotado = p.stock === 0;
+            const bajoStock = p.stock <= p.stock_minimo;
+            const costo = parseFloat(p.precio_costo);
+            const venta = parseFloat(p.precio_venta);
+            const ganancia = venta - costo;
+            const margenPct = costo > 0 ? Math.round((ganancia / costo) * 100) : null;
+            const colorSwatch = obtenerColorTono(p.tono_color);
+
+            return (
+              <div
+                key={p.id}
+                className="bg-white p-4 rounded-2xl border border-[#EAE0D7] shadow-[0_2px_10px_rgba(58,43,36,0.03)] space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <h4 className="font-serif font-bold text-base text-[#3A2B24] leading-snug">
+                      {p.nombre}
+                    </h4>
+                    <p className="text-xs text-[#8E7A6D] mt-0.5 truncate">
+                      {p.marca || 'Sin marca'}
+                      {p.codigo_barras ? ` · ${p.codigo_barras}` : ''}
+                    </p>
+                  </div>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${
+                      agotado
+                        ? 'bg-rose-50 text-rose-700 border-rose-200'
+                        : bajoStock
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200/80'
+                    }`}
+                  >
+                    {bajoStock && <AlertCircle className="w-3 h-3" />}
+                    {agotado ? 'Agotado' : `${p.stock} un.`}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#FAF6F1] border border-[#EAE0D7] text-[#655043] text-[11px] font-medium rounded-xl">
+                    <Tag className="w-3 h-3 text-[#8C6D58]" />
+                    {p.categoria_nombre || 'Sin cat.'}
+                  </span>
+                  {p.tono_color && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF6F1] text-[#3A2B24] text-[11px] font-semibold rounded-full border border-[#E5D9CE]">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+                        style={{ backgroundColor: colorSwatch }}
+                      />
+                      {p.tono_color}
+                    </span>
+                  )}
+                </div>
+
+                <div className="pt-2.5 border-t border-[#F3ECE6] flex items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-3">
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-[#9A7A65] font-semibold">
+                        Venta
+                      </span>
+                      <span className="font-mono font-bold text-base text-[#3A2B24]">
+                        ${venta.toLocaleString('es-CO')}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] uppercase tracking-wider text-[#9A7A65] font-semibold">
+                        Costo
+                      </span>
+                      <span className="font-mono text-xs text-[#7A6457]">
+                        ${costo.toLocaleString('es-CO')}
+                        {margenPct !== null && (
+                          <span
+                            className={`ml-1 font-semibold ${
+                              ganancia >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                            }`}
+                          >
+                            ({ganancia >= 0 ? '+' : ''}
+                            {margenPct}%)
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => abrirModal(p)}
+                      className="p-2.5 bg-[#FAF6F1] border border-[#EAE0D7] text-[#8C6D58] active:bg-[#F2E9E0] rounded-xl transition"
+                      title="Editar"
+                      aria-label={`Editar ${p.nombre}`}
+                    >
+                      <Edit3 className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleEliminar(p.id, p.nombre)}
+                      className="p-2.5 bg-rose-50/70 border border-rose-100 text-rose-600 active:bg-rose-100 rounded-xl transition"
+                      title="Eliminar"
+                      aria-label={`Eliminar ${p.nombre}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Tabla de Productos (Tablet / Desktop) */}
+      <div className="hidden md:block bg-white rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#FAF5EF] border-b border-[#EAE0D7] text-[#7A6457] font-semibold uppercase text-[11px] tracking-wider">
@@ -607,338 +733,345 @@ export default function Inventario() {
         </div>
       </div>
 
-      {/* Modal de Crear / Editar Producto */}
-      {modalAbierto && (
-        <div className="fixed inset-0 z-50 bg-[#2A1F1A]/45 backdrop-blur-xs flex justify-center items-center p-4">
-          <div className="bg-white rounded-3xl border border-[#EAE0D7] shadow-2xl w-full max-w-lg overflow-hidden animate-modal-pop">
-            <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F5EDE5] px-6 py-5 border-b border-[#EAE0D7] flex justify-between items-center">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-white rounded-xl border border-[#EAE0D7] text-[#8C6D58]">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif font-bold text-lg text-[#3A2B24]">
-                  {productoEditar ? 'Editar Producto' : 'Registrar Nuevo Producto'}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={cerrarModal}
-                className="text-[#A38F82] hover:text-[#3A2B24] p-1.5 rounded-xl hover:bg-white/70 transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      {/* Modal de Crear / Editar Producto (Portal en body, siempre centrado/visible) */}
+      <ModalPortal open={modalAbierto} onClose={cerrarModal} maxWidth="max-w-lg">
+        <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F5EDE5] px-5 sm:px-6 py-4 sm:py-5 border-b border-[#EAE0D7] flex justify-between items-center shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="p-2 bg-white rounded-xl border border-[#EAE0D7] text-[#8C6D58] shrink-0">
+              <Sparkles className="w-4 h-4" />
             </div>
-
-            <form onSubmit={handleGuardarProducto} className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="col-span-2">
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Nombre del Producto *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej: Base de Maquillaje Fit Me"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.nombre}
-                    onChange={(e) => setForm({ ...form, nombre: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">Marca</label>
-                  <input
-                    type="text"
-                    placeholder="Ej: Maybelline, Ruby Rose"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.marca}
-                    onChange={(e) => setForm({ ...form, marca: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Categoría *
-                  </label>
-                  <select
-                    required
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.categoria}
-                    onChange={(e) => setForm({ ...form, categoria: e.target.value })}
-                  >
-                    <option value="" disabled>
-                      Seleccionar...
-                    </option>
-                    {categorias.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.nombre}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Tono / Color
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ej: 220 Natural Beige"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.tono_color}
-                    onChange={(e) => setForm({ ...form, tono_color: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Código de Barras
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Opcional (ej: 770123456)"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.codigo_barras}
-                    onChange={(e) => setForm({ ...form, codigo_barras: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Precio Costo ($) *
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    required
-                    placeholder="0.00"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.precio_costo}
-                    onChange={(e) => setForm({ ...form, precio_costo: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Precio Venta ($) *
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    required
-                    placeholder="0.00"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.precio_venta}
-                    onChange={(e) => setForm({ ...form, precio_venta: e.target.value })}
-                  />
-                </div>
-
-                {margenEstimado !== null && !Number.isNaN(margenEstimado) && (
-                  <div className="col-span-2 flex justify-between items-center px-3.5 py-2.5 bg-[#FAF6F1] rounded-xl border border-[#EAE0D7] text-xs">
-                    <span className="text-[#6E5648] font-medium">
-                      Ganancia estimada por unidad:
-                    </span>
-                    <span
-                      className={`font-mono font-bold ${
-                        margenEstimado >= 0 ? 'text-emerald-700' : 'text-rose-600'
-                      }`}
-                    >
-                      ${margenEstimado.toLocaleString('es-CO')}
-                    </span>
-                  </div>
-                )}
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    {productoEditar ? 'Stock Actual *' : 'Stock Inicial *'}
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    required
-                    placeholder="0"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.stock}
-                    onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
-                    Stock Mínimo (Alerta)
-                  </label>
-                  <input
-                    type="number"
-                    min="0"
-                    placeholder="3"
-                    className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                    value={form.stock_minimo}
-                    onChange={(e) => setForm({ ...form, stock_minimo: e.target.value })}
-                  />
-                </div>
-              </div>
-
-              <div className="pt-4 flex justify-end gap-3 border-t border-[#EAE0D7]">
-                <button
-                  type="button"
-                  onClick={cerrarModal}
-                  className="px-4 py-2.5 border border-[#EAE0D7] text-[#6E5648] text-sm font-semibold rounded-xl hover:bg-[#FAF6F1] transition"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  disabled={guardando}
-                  className="px-5 py-2.5 bg-gradient-to-r from-[#8C6D58] to-[#725542] hover:from-[#7B5E4B] hover:to-[#604635] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#8C6D58]/20 transition disabled:opacity-50"
-                >
-                  {guardando
-                    ? 'Guardando...'
-                    : productoEditar
-                    ? 'Actualizar'
-                    : 'Guardar Producto'}
-                </button>
-              </div>
-            </form>
+            <h3 className="font-serif font-bold text-base sm:text-lg text-[#3A2B24] truncate">
+              {productoEditar ? 'Editar Producto' : 'Registrar Nuevo Producto'}
+            </h3>
           </div>
+          <button
+            type="button"
+            onClick={cerrarModal}
+            className="text-[#A38F82] hover:text-[#3A2B24] p-1.5 rounded-xl hover:bg-white/70 transition shrink-0"
+            aria-label="Cerrar modal"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
-      )}
 
-      {/* Modal de Gestión de Categorías */}
-      {modalCategorias && (
-        <div className="fixed inset-0 z-50 bg-[#2A1F1A]/45 backdrop-blur-xs flex justify-center items-center p-4">
-          <div className="bg-white rounded-3xl border border-[#EAE0D7] shadow-2xl w-full max-w-md overflow-hidden animate-modal-pop">
-            <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F5EDE5] px-6 py-5 border-b border-[#EAE0D7] flex justify-between items-center">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-white rounded-xl border border-[#EAE0D7] text-[#8C6D58]">
-                  <Layers className="w-4 h-4" />
-                </div>
-                <h3 className="font-serif font-bold text-lg text-[#3A2B24]">
-                  Gestionar Categorías
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setModalCategorias(false);
-                  setEditandoCatId(null);
-                }}
-                className="text-[#A38F82] hover:text-[#3A2B24] p-1.5 rounded-xl hover:bg-white/70 transition"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-5 space-y-4">
-              <form onSubmit={handleAgregarCategoria} className="flex gap-2">
+        <form onSubmit={handleGuardarProducto} className="flex flex-col flex-1 min-h-0">
+          <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4">
+              <div className="col-span-2">
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Nombre del Producto *
+                </label>
                 <input
                   type="text"
-                  placeholder="Nueva categoría (Ej: Labiales, Bases...)"
-                  className="flex-1 px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
-                  value={nuevaCategoria}
-                  onChange={(e) => setNuevaCategoria(e.target.value)}
+                  required
+                  placeholder="Ej: Base de Maquillaje Fit Me"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.nombre}
+                  onChange={(e) => setForm({ ...form, nombre: e.target.value })}
                 />
-                <button
-                  type="submit"
-                  className="px-4 py-2.5 bg-[#8C6D58] hover:bg-[#725542] text-white text-sm font-semibold rounded-xl transition flex items-center gap-1 shadow-xs"
-                >
-                  <Plus className="w-4 h-4" />
-                  Crear
-                </button>
-              </form>
+              </div>
 
-              <div className="divide-y divide-[#F3ECE6] max-h-64 overflow-y-auto pr-1">
-                {categorias.length === 0 ? (
-                  <p className="text-center text-xs text-[#A38F82] py-6">
-                    No hay categorías registradas aún.
-                  </p>
-                ) : (
-                  categorias.map((cat) => (
-                    <div
-                      key={cat.id}
-                      className="py-2.5 flex items-center justify-between gap-2"
-                    >
-                      {editandoCatId === cat.id ? (
-                        <div className="flex-1 flex items-center gap-2">
-                          <input
-                            type="text"
-                            className="flex-1 px-2.5 py-1.5 bg-[#FAF6F1] border border-[#8C6D58] rounded-lg text-sm focus:outline-none"
-                            value={editandoCatNombre}
-                            onChange={(e) => setEditandoCatNombre(e.target.value)}
-                            autoFocus
-                          />
-                          <button
-                            type="button"
-                            onClick={() => handleGuardarEdicionCategoria(cat.id)}
-                            className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg transition"
-                            title="Guardar nombre"
-                          >
-                            <Check className="w-4 h-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setEditandoCatId(null)}
-                            className="p-1.5 text-[#A38F82] hover:bg-[#FAF6F1] rounded-lg transition"
-                            title="Cancelar"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center gap-2 min-w-0">
-                            <span className="font-semibold text-sm text-[#3A2B24] truncate">
-                              {cat.nombre}
-                            </span>
-                            <span className="text-[11px] px-2 py-0.5 bg-[#FAF6F1] border border-[#EAE0D7] text-[#8C6D58] rounded-full font-mono">
-                              {cat.productos_count ?? 0} prod.
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditandoCatId(cat.id);
-                                setEditandoCatNombre(cat.nombre);
-                              }}
-                              className="p-1.5 text-[#8C6D58] hover:bg-[#F2E9E0] rounded-lg transition"
-                              title="Renombrar"
-                            >
-                              <Edit3 className="w-4 h-4" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => handleEliminarCategoria(cat)}
-                              className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition"
-                              title="Eliminar"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  ))
-                )}
+              <div className="col-span-2 sm:col-span-1">
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">Marca</label>
+                <input
+                  type="text"
+                  placeholder="Ej: Maybelline, Ruby Rose"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.marca}
+                  onChange={(e) => setForm({ ...form, marca: e.target.value })}
+                />
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Categoría *
+                </label>
+                <select
+                  required
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.categoria}
+                  onChange={(e) => setForm({ ...form, categoria: e.target.value })}
+                >
+                  <option value="" disabled>
+                    Seleccionar...
+                  </option>
+                  {categorias.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.nombre}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Tono / Color
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ej: 220 Natural Beige"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.tono_color}
+                  onChange={(e) => setForm({ ...form, tono_color: e.target.value })}
+                />
+              </div>
+
+              <div className="col-span-2 sm:col-span-1">
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Código de Barras
+                </label>
+                <input
+                  type="text"
+                  placeholder="Opcional (ej: 770123456)"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.codigo_barras}
+                  onChange={(e) => setForm({ ...form, codigo_barras: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Precio Costo ($) *
+                </label>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  required
+                  placeholder="0.00"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.precio_costo}
+                  onChange={(e) => setForm({ ...form, precio_costo: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Precio Venta ($) *
+                </label>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="0.01"
+                  required
+                  placeholder="0.00"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.precio_venta}
+                  onChange={(e) => setForm({ ...form, precio_venta: e.target.value })}
+                />
+              </div>
+
+              {margenEstimado !== null && !Number.isNaN(margenEstimado) && (
+                <div className="col-span-2 flex justify-between items-center px-3.5 py-2.5 bg-[#FAF6F1] rounded-xl border border-[#EAE0D7] text-xs">
+                  <span className="text-[#6E5648] font-medium">
+                    Ganancia estimada por unidad:
+                  </span>
+                  <span
+                    className={`font-mono font-bold ${
+                      margenEstimado >= 0 ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    ${margenEstimado.toLocaleString('es-CO')}
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  {productoEditar ? 'Stock Actual *' : 'Stock Inicial *'}
+                </label>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  required
+                  placeholder="0"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.stock}
+                  onChange={(e) => setForm({ ...form, stock: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#6E5648] mb-1.5">
+                  Stock Mínimo (Alerta)
+                </label>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="0"
+                  placeholder="3"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+                  value={form.stock_minimo}
+                  onChange={(e) => setForm({ ...form, stock_minimo: e.target.value })}
+                />
               </div>
             </div>
+          </div>
 
-            <div className="p-4 bg-[#FAF6F1] border-t border-[#EAE0D7] flex justify-end">
-              <button
-                type="button"
-                onClick={() => {
-                  setModalCategorias(false);
-                  setEditandoCatId(null);
-                }}
-                className="px-5 py-2 bg-[#8C6D58] hover:bg-[#725542] text-white text-sm font-semibold rounded-xl transition"
-              >
-                Listo
-              </button>
+          <div className="px-5 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#FAF6F1] flex justify-end gap-2.5 border-t border-[#EAE0D7] shrink-0">
+            <button
+              type="button"
+              onClick={cerrarModal}
+              className="flex-1 sm:flex-none px-4 py-2.5 bg-white border border-[#EAE0D7] text-[#6E5648] text-sm font-semibold rounded-xl hover:bg-[#F5EDE5] transition"
+            >
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              disabled={guardando}
+              className="flex-1 sm:flex-none px-5 py-2.5 bg-gradient-to-r from-[#8C6D58] to-[#725542] hover:from-[#7B5E4B] hover:to-[#604635] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#8C6D58]/20 transition disabled:opacity-50"
+            >
+              {guardando
+                ? 'Guardando...'
+                : productoEditar
+                ? 'Actualizar'
+                : 'Guardar Producto'}
+            </button>
+          </div>
+        </form>
+      </ModalPortal>
+
+      {/* Modal de Gestión de Categorías */}
+      <ModalPortal
+        open={modalCategorias}
+        onClose={() => {
+          setModalCategorias(false);
+          setEditandoCatId(null);
+        }}
+        maxWidth="max-w-md"
+      >
+        <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F5EDE5] px-5 sm:px-6 py-4 sm:py-5 border-b border-[#EAE0D7] flex justify-between items-center shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 bg-white rounded-xl border border-[#EAE0D7] text-[#8C6D58]">
+              <Layers className="w-4 h-4" />
             </div>
+            <h3 className="font-serif font-bold text-base sm:text-lg text-[#3A2B24]">
+              Gestionar Categorías
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setModalCategorias(false);
+              setEditandoCatId(null);
+            }}
+            className="text-[#A38F82] hover:text-[#3A2B24] p-1.5 rounded-xl hover:bg-white/70 transition"
+            aria-label="Cerrar modal de categorías"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="p-5 space-y-4 overflow-y-auto flex-1">
+          <form onSubmit={handleAgregarCategoria} className="flex gap-2">
+            <input
+              type="text"
+              placeholder="Nueva categoría (Ej: Labiales...)"
+              className="flex-1 min-w-0 px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-xl text-sm focus:outline-none focus:bg-white focus:border-[#8C6D58] transition"
+              value={nuevaCategoria}
+              onChange={(e) => setNuevaCategoria(e.target.value)}
+            />
+            <button
+              type="submit"
+              className="px-4 py-2.5 bg-[#8C6D58] hover:bg-[#725542] text-white text-sm font-semibold rounded-xl transition flex items-center gap-1 shadow-xs shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              Crear
+            </button>
+          </form>
+
+          <div className="divide-y divide-[#F3ECE6] max-h-64 overflow-y-auto pr-1">
+            {categorias.length === 0 ? (
+              <p className="text-center text-xs text-[#A38F82] py-6">
+                No hay categorías registradas aún.
+              </p>
+            ) : (
+              categorias.map((cat) => (
+                <div
+                  key={cat.id}
+                  className="py-2.5 flex items-center justify-between gap-2"
+                >
+                  {editandoCatId === cat.id ? (
+                    <div className="flex-1 flex items-center gap-2">
+                      <input
+                        type="text"
+                        className="flex-1 min-w-0 px-2.5 py-1.5 bg-[#FAF6F1] border border-[#8C6D58] rounded-lg text-sm focus:outline-none"
+                        value={editandoCatNombre}
+                        onChange={(e) => setEditandoCatNombre(e.target.value)}
+                        autoFocus
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleGuardarEdicionCategoria(cat.id)}
+                        className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg transition"
+                        title="Guardar nombre"
+                      >
+                        <Check className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditandoCatId(null)}
+                        className="p-1.5 text-[#A38F82] hover:bg-[#FAF6F1] rounded-lg transition"
+                        title="Cancelar"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-semibold text-sm text-[#3A2B24] truncate">
+                          {cat.nombre}
+                        </span>
+                        <span className="text-[11px] px-2 py-0.5 bg-[#FAF6F1] border border-[#EAE0D7] text-[#8C6D58] rounded-full font-mono shrink-0">
+                          {cat.productos_count ?? 0} prod.
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditandoCatId(cat.id);
+                            setEditandoCatNombre(cat.nombre);
+                          }}
+                          className="p-2 text-[#8C6D58] hover:bg-[#F2E9E0] rounded-lg transition"
+                          title="Renombrar"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleEliminarCategoria(cat)}
+                          className="p-2 text-rose-600 hover:bg-rose-50 rounded-lg transition"
+                          title="Eliminar"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))
+            )}
           </div>
         </div>
-      )}
+
+        <div className="px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#FAF6F1] border-t border-[#EAE0D7] flex justify-end shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setModalCategorias(false);
+              setEditandoCatId(null);
+            }}
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#8C6D58] hover:bg-[#725542] text-white text-sm font-semibold rounded-xl transition"
+          >
+            Listo
+          </button>
+        </div>
+      </ModalPortal>
     </div>
   );
 }

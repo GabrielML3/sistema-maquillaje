@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import api, { extraerMensajeError } from '../api/axios';
 import { obtenerColorTono } from '../utils/colorTono';
+import ModalPortal from '../components/ModalPortal';
 import Swal from 'sweetalert2';
 import {
   FileSpreadsheet,
@@ -201,72 +202,72 @@ export default function Reportes() {
   const desglose = resumen?.desglose_metodos || {};
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* TARJETAS DE MÉTRICAS KPI */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
-              Ventas de Hoy
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
+              Ventas Hoy
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-base sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1 truncate">
               ${totalIngresosHoy.toLocaleString('es-CO')}
             </h3>
-            <p className="text-xs text-[#9C887B] mt-0.5">
-              {ventasHoyCount} {ventasHoyCount === 1 ? 'transacción' : 'transacciones'} hoy
+            <p className="text-[11px] sm:text-xs text-[#9C887B] mt-0.5 truncate">
+              {ventasHoyCount} {ventasHoyCount === 1 ? 'venta' : 'ventas'} hoy
             </p>
           </div>
-          <div className="p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-2xl border border-[#EAE0D7]">
-            <Calendar className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-xl sm:rounded-2xl border border-[#EAE0D7] shrink-0">
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
-              Ingresos Totales
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
+              Ingresos Tot.
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-base sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1 truncate">
               ${totalIngresos.toLocaleString('es-CO')}
             </h3>
-            <p className="text-xs text-[#9C887B] mt-0.5">Acumulado histórico</p>
+            <p className="text-[11px] sm:text-xs text-[#9C887B] mt-0.5 truncate">Histórico</p>
           </div>
-          <div className="p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-2xl border border-[#EAE0D7]">
-            <TrendingUp className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-xl sm:rounded-2xl border border-[#EAE0D7] shrink-0">
+            <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-gradient-to-br from-white to-emerald-50/40 p-5 rounded-3xl border border-emerald-200/70 shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800">
-              Ganancia Estimada
+        <div className="bg-gradient-to-br from-white to-emerald-50/40 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-emerald-200/70 shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-800 truncate">
+              Ganancia Est.
             </p>
-            <h3 className="font-mono text-2xl font-bold text-emerald-700 mt-1">
+            <h3 className="font-mono text-base sm:text-2xl font-bold text-emerald-700 mt-0.5 sm:mt-1 truncate">
               ${gananciaTotal.toLocaleString('es-CO')}
             </h3>
-            <p className="text-xs text-emerald-700/75 mt-0.5">
+            <p className="text-[11px] sm:text-xs text-emerald-700/75 mt-0.5 truncate">
               Hoy: ${gananciaHoy.toLocaleString('es-CO')}
             </p>
           </div>
-          <div className="p-3 bg-emerald-100/70 text-emerald-700 rounded-2xl border border-emerald-200/80">
-            <PiggyBank className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-emerald-100/70 text-emerald-700 rounded-xl sm:rounded-2xl border border-emerald-200/80 shrink-0">
+            <PiggyBank className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9A7A65]">
+        <div className="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_12px_rgba(58,43,36,0.04)] flex items-start sm:items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#9A7A65] truncate">
               Transacciones
             </p>
-            <h3 className="font-mono text-2xl font-bold text-[#3A2B24] mt-1">
+            <h3 className="font-mono text-xl sm:text-2xl font-bold text-[#3A2B24] mt-0.5 sm:mt-1">
               {totalTransacciones}
             </h3>
-            <p className="text-xs text-[#9C887B] mt-0.5">
-              {resumen?.unidades_vendidas_totales ?? 0} unidades vendidas
+            <p className="text-[11px] sm:text-xs text-[#9C887B] mt-0.5 truncate">
+              {resumen?.unidades_vendidas_totales ?? 0} un. vendidas
             </p>
           </div>
-          <div className="p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-2xl border border-[#EAE0D7]">
-            <ShoppingBag className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-[#FAF6F1] text-[#8C6D58] rounded-xl sm:rounded-2xl border border-[#EAE0D7] shrink-0">
+            <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
       </div>
@@ -311,10 +312,10 @@ export default function Reportes() {
       )}
 
       {/* BARRA DE FILTROS Y ACCIÓN EXCEL */}
-      <div className="bg-white/95 p-5 rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] space-y-3.5">
+      <div className="bg-white/95 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] space-y-3">
         <div className="flex flex-col lg:flex-row gap-3 justify-between items-stretch lg:items-center">
-          <div className="flex flex-1 flex-wrap gap-3">
-            <div className="relative flex-1 min-w-[200px]">
+          <div className="flex flex-1 flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
+            <div className="relative flex-1 min-w-0 sm:min-w-[200px]">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A38F82]" />
               <input
                 type="text"
@@ -326,7 +327,7 @@ export default function Reportes() {
             </div>
 
             <select
-              className="px-4 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl text-sm text-[#3A2B24] focus:outline-none focus:bg-white focus:border-[#8C6D58]"
+              className="w-full sm:w-auto px-3.5 py-2.5 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl text-sm text-[#3A2B24] focus:outline-none focus:bg-white focus:border-[#8C6D58]"
               value={metodoFiltro}
               onChange={(e) => setMetodoFiltro(e.target.value)}
             >
@@ -336,31 +337,38 @@ export default function Reportes() {
               <option value="TARJETA">Tarjeta</option>
             </select>
 
-            <div className="flex items-center gap-2 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl px-3 py-1.5">
-              <span className="text-[11px] font-semibold text-[#8A7568]">Desde</span>
-              <input
-                type="date"
-                aria-label="Fecha inicio"
-                className="bg-transparent text-xs font-medium text-[#3A2B24] focus:outline-none"
-                value={fechaInicio}
-                onChange={(e) => setFechaInicio(e.target.value)}
-              />
-              <span className="text-[#D2C2B5]">·</span>
-              <span className="text-[11px] font-semibold text-[#8A7568]">Hasta</span>
-              <input
-                type="date"
-                aria-label="Fecha fin"
-                className="bg-transparent text-xs font-medium text-[#3A2B24] focus:outline-none"
-                value={fechaFin}
-                onChange={(e) => setFechaFin(e.target.value)}
-              />
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
+              <label className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl px-3 py-1.5">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#8A7568]">
+                  Desde
+                </span>
+                <input
+                  type="date"
+                  aria-label="Fecha inicio"
+                  className="bg-transparent text-xs font-medium text-[#3A2B24] focus:outline-none w-full min-w-0"
+                  value={fechaInicio}
+                  onChange={(e) => setFechaInicio(e.target.value)}
+                />
+              </label>
+              <label className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 bg-[#FAF6F1] border border-[#E8DDD3] rounded-2xl px-3 py-1.5">
+                <span className="text-[10px] sm:text-[11px] font-semibold text-[#8A7568]">
+                  Hasta
+                </span>
+                <input
+                  type="date"
+                  aria-label="Fecha fin"
+                  className="bg-transparent text-xs font-medium text-[#3A2B24] focus:outline-none w-full min-w-0"
+                  value={fechaFin}
+                  onChange={(e) => setFechaFin(e.target.value)}
+                />
+              </label>
             </div>
 
             {hayFiltros && (
               <button
                 type="button"
                 onClick={limpiarFiltros}
-                className="px-3.5 py-2 text-xs font-semibold text-[#8C6D58] hover:bg-[#FAF6F1] border border-[#EAE0D7] rounded-2xl flex items-center gap-1 transition"
+                className="px-3.5 py-2 text-xs font-semibold text-[#8C6D58] hover:bg-[#FAF6F1] border border-[#EAE0D7] rounded-2xl flex items-center justify-center gap-1 transition"
               >
                 <X className="w-3.5 h-3.5" />
                 Limpiar
@@ -372,8 +380,9 @@ export default function Reportes() {
             <button
               type="button"
               onClick={cargarDatos}
-              className="p-2.5 bg-[#FAF6F1] border border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF] rounded-2xl transition"
+              className="p-2.5 bg-[#FAF6F1] border border-[#E8DDD3] text-[#6E5648] hover:bg-[#F1E8DF] rounded-2xl transition shrink-0"
               title="Recargar ventas"
+              aria-label="Recargar ventas"
             >
               <RefreshCw className={`w-4 h-4 ${cargando ? 'animate-spin' : ''}`} />
             </button>
@@ -382,7 +391,7 @@ export default function Reportes() {
               type="button"
               onClick={descargarExcel}
               disabled={exportando}
-              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-semibold text-sm rounded-2xl shadow-md shadow-emerald-900/15 transition-all disabled:opacity-60 whitespace-nowrap"
+              className="flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white font-semibold text-xs sm:text-sm rounded-2xl shadow-md shadow-emerald-900/15 transition-all disabled:opacity-60 whitespace-nowrap"
             >
               <FileSpreadsheet className="w-4 h-4" />
               {exportando ? 'Exportando...' : 'Exportar Excel (.xlsx)'}
@@ -391,8 +400,74 @@ export default function Reportes() {
         </div>
       </div>
 
-      {/* TABLA DE HISTORIAL DE VENTAS */}
-      <div className="bg-white rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] overflow-hidden">
+      {/* VISTA TARJETAS DE VENTAS PARA MÓVIL / IPHONE 16 */}
+      <div className="md:hidden space-y-3">
+        {ventas.length === 0 ? (
+          <div className="bg-white p-10 rounded-3xl border border-[#EAE0D7] text-center text-sm text-[#A38F82]">
+            No se registraron ventas coincidentes con los filtros seleccionados.
+          </div>
+        ) : (
+          ventas.map((v) => (
+            <div
+              key={v.id}
+              className="bg-white p-4 rounded-2xl border border-[#EAE0D7] shadow-[0_2px_10px_rgba(58,43,36,0.03)] space-y-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="font-mono font-bold text-sm text-[#8C6D58]">
+                    Venta #{v.id}
+                  </span>
+                  <p className="text-xs text-[#8E7A6D] mt-0.5">
+                    {new Date(v.fecha).toLocaleString('es-CO', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: '2-digit',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </p>
+                </div>
+                <span className="font-mono font-bold text-lg text-[#3A2B24]">
+                  ${parseFloat(v.total).toLocaleString('es-CO')}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FAF6F1] border border-[#EAE0D7] text-[#3A2B24] text-xs font-semibold rounded-xl">
+                  {getIconoMetodo(v.metodo_pago)}
+                  {v.metodo_pago_display || v.metodo_pago}
+                </span>
+                <span className="text-xs font-mono text-[#7A6457]">
+                  {v.detalles ? v.detalles.length : 0} refs · {v.total_unidades ?? 0} un.
+                </span>
+              </div>
+
+              <div className="pt-2.5 border-t border-[#F3ECE6] flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => verDetalles(v)}
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[#F5ECE4] active:bg-[#8C6D58] text-[#8C6D58] active:text-white rounded-xl text-xs font-semibold transition"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  Ver Comprobante
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAnularVenta(v)}
+                  className="p-2 bg-rose-50/70 border border-rose-100 text-rose-600 active:bg-rose-100 rounded-xl transition"
+                  title="Anular venta y restaurar stock"
+                  aria-label={`Anular venta #${v.id}`}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* TABLA DE HISTORIAL DE VENTAS (Tablet / Desktop) */}
+      <div className="hidden md:block bg-white rounded-3xl border border-[#EAE0D7] shadow-[0_2px_14px_rgba(58,43,36,0.04)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-[#FAF5EF] border-b border-[#EAE0D7] text-[#7A6457] font-semibold uppercase text-[11px] tracking-wider">
@@ -465,12 +540,16 @@ export default function Reportes() {
         </div>
       </div>
 
-      {/* MODAL DE COMPROBANTE ESTILO BOUTIQUE */}
-      {modalDetalle && ventaSeleccionada && (
-        <div className="fixed inset-0 z-50 bg-[#2A1F1A]/45 backdrop-blur-xs flex justify-center items-center p-4">
-          <div className="bg-white rounded-3xl border border-[#EAE0D7] shadow-2xl w-full max-w-md overflow-hidden animate-modal-pop">
+      {/* MODAL DE COMPROBANTE ESTILO BOUTIQUE (Portal) */}
+      <ModalPortal
+        open={Boolean(modalDetalle && ventaSeleccionada)}
+        onClose={() => setModalDetalle(false)}
+        maxWidth="max-w-md"
+      >
+        {ventaSeleccionada && (
+          <>
             {/* Cabecera estilo recibo */}
-            <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F4EBE2] px-6 py-5 border-b border-dashed border-[#DFD1C4] flex justify-between items-start">
+            <div className="bg-gradient-to-r from-[#FAF6F1] to-[#F4EBE2] px-5 sm:px-6 py-4 sm:py-5 border-b border-dashed border-[#DFD1C4] flex justify-between items-start shrink-0">
               <div className="flex items-center gap-3">
                 <div className="p-2.5 bg-gradient-to-br from-[#A17E66] to-[#745643] text-white rounded-2xl shadow-sm">
                   <Sparkles className="w-4 h-4" />
@@ -488,13 +567,14 @@ export default function Reportes() {
                 type="button"
                 onClick={() => setModalDetalle(false)}
                 className="text-[#A38F82] hover:text-[#3A2B24] p-1.5 rounded-xl hover:bg-white/70 transition"
+                aria-label="Cerrar comprobante"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Contenido del Ticket */}
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
               <div className="bg-[#FAF6F1] p-4 rounded-2xl border border-[#EAE0D7] flex justify-between gap-4 text-xs">
                 <div>
                   <p className="text-[#9E8B7E] font-medium">Fecha y hora</p>
@@ -562,11 +642,11 @@ export default function Reportes() {
             </div>
 
             {/* Acciones del comprobante */}
-            <div className="px-6 py-4 bg-[#FAF6F1] border-t border-[#EAE0D7] flex justify-between items-center gap-2">
+            <div className="px-5 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#FAF6F1] border-t border-[#EAE0D7] flex justify-between items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => handleAnularVenta(ventaSeleccionada)}
-                className="px-3.5 py-2 text-rose-600 hover:bg-rose-50 border border-rose-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition"
+                className="px-3 py-2 text-rose-600 hover:bg-rose-50 border border-rose-200 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Anular
@@ -575,7 +655,7 @@ export default function Reportes() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-3.5 py-2 bg-white hover:bg-[#F2E9E0] border border-[#EAE0D7] text-[#655043] text-xs font-semibold rounded-xl flex items-center gap-1.5 transition"
+                  className="px-3 py-2 bg-white hover:bg-[#F2E9E0] border border-[#EAE0D7] text-[#655043] text-xs font-semibold rounded-xl flex items-center gap-1.5 transition"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   Imprimir
@@ -583,15 +663,15 @@ export default function Reportes() {
                 <button
                   type="button"
                   onClick={() => setModalDetalle(false)}
-                  className="px-5 py-2 bg-[#8C6D58] hover:bg-[#725542] text-white text-xs font-semibold rounded-xl transition"
+                  className="px-4 py-2 bg-[#8C6D58] hover:bg-[#725542] text-white text-xs font-semibold rounded-xl transition"
                 >
                   Cerrar
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </ModalPortal>
     </div>
   );
 }

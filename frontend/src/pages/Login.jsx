@@ -50,7 +50,7 @@ export default function Login({ onLoginSuccess }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF8F4] bg-[radial-gradient(ellipse_at_top_right,_rgba(232,208,195,0.38),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(218,189,170,0.24),_transparent_55%)] text-[#3A2B24] font-sans flex items-center justify-center p-4 sm:p-6 lg:p-8">
+    <div className="min-h-dvh bg-[#FBF8F4] bg-[radial-gradient(ellipse_at_top_right,_rgba(232,208,195,0.38),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(218,189,170,0.24),_transparent_55%)] text-[#3A2B24] font-sans flex items-center justify-center px-4 py-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-8">
       <div className="w-full max-w-[920px] rounded-3xl bg-white/90 backdrop-blur-md border border-[#EAE0D7] shadow-[0_24px_60px_rgba(58,43,36,0.09)] overflow-hidden grid lg:grid-cols-12 animate-fade-up">
         {/* Panel Editorial Izquierdo (Desktop) */}
         <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-9 bg-gradient-to-br from-[#FAF3EC] via-[#F4E7DB] to-[#EBDBCC] border-r border-[#E8DCD1] overflow-hidden">

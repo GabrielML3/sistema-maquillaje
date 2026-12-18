@@ -35,7 +35,7 @@ export default function Sidebar({
   const ventasHoy = resumenGlobal?.ventas_hoy_count ?? 0;
 
   return (
-    <aside className="w-68 bg-gradient-to-b from-[#FAF5EF] via-[#F7EFE7] to-[#F3E9DF] border-r border-[#E8DCD1] flex flex-col justify-between h-screen sticky top-0 shadow-[2px_0_18px_rgba(58,43,36,0.04)]">
+    <aside className="w-68 bg-gradient-to-b from-[#FAF5EF] via-[#F7EFE7] to-[#F3E9DF] border-r border-[#E8DCD1] flex flex-col justify-between h-dvh sticky top-0 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] overflow-y-auto shadow-[2px_0_18px_rgba(58,43,36,0.04)]">
       <div>
         {/* Logo / Identidad de Marca (alineado con el header) */}
         <div className="h-20 px-6 border-b border-[#EAE0D7] flex items-center">

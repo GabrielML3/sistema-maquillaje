@@ -7,14 +7,30 @@
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #fbf8f4;
     color: #3a2b24;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   button:not(:disabled) {
     cursor: pointer;
+  }
+
+  /* Evita el zoom automático de Safari en iPhone al enfocar inputs/selects */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 }
 
@@ -46,22 +62,20 @@
   scrollbar-width: none;
 }
 
-/* Animaciones sutiles */
-@keyframes fadeSlideUp {
+/* Animaciones sutiles (sin dejar transform activo en contenedores de página) */
+@keyframes fadeInSoft {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 @keyframes modalPop {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(6px);
+    transform: scale(0.97) translateY(10px);
   }
   to {
     opacity: 1;
@@ -70,7 +84,7 @@
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInSoft 0.22s ease-out both;
 }
 
 .animate-modal-pop {
