@@ -1,11 +1,13 @@
 import React from 'react';
-import { ShoppingBag, Package, FileText, Sparkles, TrendingUp } from 'lucide-react';
+import { ShoppingBag, Package, FileText, Sparkles, TrendingUp, LogOut } from 'lucide-react';
 
 export default function Sidebar({
   vistaActual,
   setVistaActual,
   alertasStock = 0,
   resumenGlobal = null,
+  usuario = null,
+  onLogout = null,
 }) {
   const menuItems = [
     {
@@ -134,6 +136,35 @@ export default function Sidebar({
             {ventasHoy} {ventasHoy === 1 ? 'venta registrada' : 'ventas registradas'}
           </p>
         </div>
+
+        {usuario && (
+          <div className="p-3 rounded-2xl bg-white/80 border border-[#E8DCD1] shadow-xs flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#A17E66] to-[#745643] text-white font-serif font-bold text-sm flex items-center justify-center shadow-xs shrink-0">
+                {(usuario.nombre || usuario.username || 'U').charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#3A2B24] truncate">
+                  {usuario.nombre || usuario.username}
+                </p>
+                <p className="text-[10px] text-[#9A7A65] font-medium truncate">
+                  Sesión activa
+                </p>
+              </div>
+            </div>
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="p-2 rounded-xl text-[#8A7568] hover:bg-rose-50 hover:text-rose-600 transition shrink-0"
+                title="Cerrar sesión"
+                aria-label="Cerrar sesión"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="pt-2 border-t border-[#E8DCD1]/70 text-center text-[11px] text-[#A69284]">
           Punto Chic · Sistema v1.1

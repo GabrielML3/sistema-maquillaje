@@ -1,3 +1,4 @@
+from datetime import timedelta
 from pathlib import Path 
  
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -104,3 +105,18 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
 ] if DEBUG else []
 
 CORS_EXPOSE_HEADERS = ['Content-Disposition']
+
+# Configuración de Django REST Framework con autenticación JWT
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'inventario.jwt_auth.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    ),
+}
+
+JWT_AUTH = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(hours=12),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+}

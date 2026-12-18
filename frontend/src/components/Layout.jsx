@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Sidebar from './Sidebar';
 import api from '../api/axios';
-import { AlertTriangle, Menu, X } from 'lucide-react';
+import { AlertTriangle, LogOut, Menu, X } from 'lucide-react';
 
 const ENCABEZADOS = {
   ventas: {
@@ -18,7 +18,7 @@ const ENCABEZADOS = {
   },
 };
 
-export default function Layout({ vistaActual, setVistaActual, children }) {
+export default function Layout({ vistaActual, setVistaActual, usuario, onLogout, children }) {
   const [estadoServidor, setEstadoServidor] = useState('conectando');
   const [resumenGlobal, setResumenGlobal] = useState(null);
   const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
@@ -70,6 +70,8 @@ export default function Layout({ vistaActual, setVistaActual, children }) {
           setVistaActual={seleccionarVista}
           alertasStock={alertasStock}
           resumenGlobal={resumenGlobal}
+          usuario={usuario}
+          onLogout={onLogout}
         />
       </div>
 
@@ -86,6 +88,8 @@ export default function Layout({ vistaActual, setVistaActual, children }) {
               setVistaActual={seleccionarVista}
               alertasStock={alertasStock}
               resumenGlobal={resumenGlobal}
+              usuario={usuario}
+              onLogout={onLogout}
             />
             <button
               type="button"
@@ -166,6 +170,18 @@ export default function Layout({ vistaActual, setVistaActual, children }) {
                 {estadoServidor === 'conectando' && 'Conectando...'}
               </span>
             </div>
+
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF6F1] hover:bg-rose-50 border border-[#EAE0D7] hover:border-rose-200 text-[#6E5648] hover:text-rose-700 text-xs font-semibold transition"
+                title="Cerrar sesión"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden md:inline">Salir</span>
+              </button>
+            )}
           </div>
         </header>
 

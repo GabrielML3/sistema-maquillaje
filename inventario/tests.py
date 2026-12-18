@@ -1,16 +1,108 @@
+from datetime import timedelta
 from decimal import Decimal
 from io import BytesIO
 
 import openpyxl
+from django.contrib.auth import get_user_model
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from .jwt_auth import encode_jwt
 from .models import Categoria, DetalleVenta, Producto, Venta
+
+User = get_user_model()
+
+
+class JWTAuthTests(APITestCase):
+    def test_endpoints_protegidos_requieren_jwt(self):
+        for url in (
+            '/api/auth/me/',
+            '/api/categorias/',
+            '/api/productos/',
+            '/api/ventas/',
+            '/api/ventas/resumen/',
+        ):
+            res = self.client.get(url)
+            self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED, msg=f'Falló en {url}')
+
+    def test_login_validaciones_y_credenciales(self):
+        # Campos vacíos
+        res_empty = self.client.post('/api/auth/login/', {'username': '', 'password': ''}, format='json')
+        self.assertEqual(res_empty.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Clave incorrecta
+        res_bad = self.client.post(
+            '/api/auth/login/',
+            {'username': 'Maira', 'password': 'wrong'},
+            format='json',
+        )
+        self.assertEqual(res_bad.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertIn('error', res_bad.data)
+
+        # Credenciales válidas (Maira / 030102)
+        res_ok = self.client.post(
+            '/api/auth/login/',
+            {'username': 'Maira', 'password': '030102'},
+            format='json',
+        )
+        self.assertEqual(res_ok.status_code, status.HTTP_200_OK)
+        self.assertIn('access', res_ok.data)
+        self.assertIn('refresh', res_ok.data)
+        self.assertEqual(len(res_ok.data['access'].split('.')), 3)
+        self.assertEqual(res_ok.data['user']['username'], 'Maira')
+
+        access = res_ok.data['access']
+        refresh = res_ok.data['refresh']
+
+        # Acceso autorizado a /api/auth/me/
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {access}')
+        res_me = self.client.get('/api/auth/me/')
+        self.assertEqual(res_me.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_me.data['username'], 'Maira')
+
+        # Refresh token no puede usarse como access token
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {refresh}')
+        res_wrong_type = self.client.get('/api/auth/me/')
+        self.assertEqual(res_wrong_type.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Token con firma alterada debe rechazarse
+        parts = access.split('.')
+        tampered = f'{parts[0]}.{parts[1]}.firma_alterada'
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {tampered}')
+        res_tampered = self.client.get('/api/auth/me/')
+        self.assertEqual(res_tampered.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Token expirado debe rechazarse
+        user = User.objects.get(username='Maira')
+        expired = encode_jwt(
+            {'user_id': user.pk, 'username': user.username, 'token_type': 'access'},
+            timedelta(seconds=-10),
+        )
+        self.client.credentials(HTTP_AUTHORIZATION=f'Bearer {expired}')
+        res_expired = self.client.get('/api/auth/me/')
+        self.assertEqual(res_expired.status_code, status.HTTP_401_UNAUTHORIZED)
+
+        # Refrescar token devuelve nuevo access válido
+        self.client.credentials()
+        res_ref = self.client.post('/api/auth/refresh/', {'refresh': refresh}, format='json')
+        self.assertEqual(res_ref.status_code, status.HTTP_200_OK)
+        self.assertIn('access', res_ref.data)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {res_ref.data['access']}")
+        res_me_2 = self.client.get('/api/auth/me/')
+        self.assertEqual(res_me_2.status_code, status.HTTP_200_OK)
 
 
 class InventarioAPITests(APITestCase):
     def setUp(self):
+        res_login = self.client.post(
+            '/api/auth/login/',
+            {'username': 'Maira', 'password': '030102'},
+            format='json',
+        )
+        self.assertEqual(res_login.status_code, status.HTTP_200_OK)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {res_login.data['access']}")
+
         self.cat_labios = Categoria.objects.create(nombre='Labios')
         self.cat_rostro = Categoria.objects.create(nombre='Rostro')
         self.prod_labial = Producto.objects.create(
