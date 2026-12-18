@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/';
+const RAW_API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/').trim();
+const API_BASE_URL = RAW_API_URL.endsWith('/') ? RAW_API_URL : `${RAW_API_URL}/`;
 
 const ACCESS_TOKEN_KEY = 'puntochic_access_token';
 const REFRESH_TOKEN_KEY = 'puntochic_refresh_token';
